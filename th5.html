@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hei maailma — käännä teksti</h1>
+<p class="lead">Valitse kieli (englanti, ruotsi, espanja) tai kirjoita oma lause käännettäväksi.</p>
+
+
+<label for="kieli">Valitse kieli</label>
+<div class="row">
+<select id="kieli" aria-label="Valitse kieli">
+<option value="suomi">Suomi</option>
+<option value="englanti" selected>Englanti</option>
+<option value="ruotsi">Ruotsi</option>
+<option value="espanja">Espanja</option>
+</select>
+
+
+<button id="nayta" class="btn" type="button">Näytä</button>
+</div>
+
+
+<label for="teksti" style="margin-top:12px;">(Valinnainen) Kirjoita oma lause</label>
+<input id="teksti" type="text" placeholder="Esim. Hei maailma — Jos jätät tyhjäksi, käytetään 'Hei maailma'" />
+
+
+<div class="controls">
+<button id="kopioi" class="btn secondary" type="button">Kopioi</button>
+<button id="vaihda" class="btn secondary" type="button">Palauta oletus</button>
+</div>
+
+
+<small>Teksti käännetään lauseesta: <code id="alkuperainen">Hei maailma</code></small>
+
+
+<div id="tulos" class="output" aria-live="polite">Hello world</div>
+</main>
+
+
+<script>
+(function(){
+const select = document.getElementById('kieli');
+const btn = document.getElementById('nayta');
+const tulos = document.getElementById('tulos');
+const teksti = document.getElementById('teksti');
+const kopioi = document.getElementById('kopioi');
+const vaihda = document.getElementById('vaihda');
+const alku = document.getElementById('alkuperainen');
+
+
+const kaannokset = {
+suomi: s => s,
+englanti: s => {
+if(s === 'Hei maailma') return 'Hello world';
+return s; // yksinkertainen esimerkki — laajempaa sanakirjaa ei ole
+},
+ruotsi: s => {
+if(s === 'Hei maailma') return 'Hej världen';
+return s;
+},
+espanja: s => {
+if(s === 'Hei maailma') return 'Hola mundo';
+return s;
+}
+};
+
+
+function getSourceText(){
+const v = teksti.value.trim();
+return v.length ? v : 'Hei maailma';
+}
+
+
+function paivita(){
+const valittu = select.value;
+const source = getSourceText();
+const fn = kaannokset[valittu] || (s=>s);
+tulos.textContent = fn(source);
+alku.textContent = source;
+}
+
+
+// Tapahtumakäsittelijät
+select.addEventListener('change', paivita);
+btn.addEventListener('click', paivita);
+teksti.addEventListener('keydown', function(e){ if(e.key === 'Enter') paivita(); });
+
+
+kopioi.addEventListener('click', function(){
+navigator.clipboard?.writeText(tulos.textContent).then(()=>{
+kopioi.textContent = 'Kopioitu!';
+setTimeout(()=> kopioi.textContent = 'Kopioi', 1200);
+}).catch(()=>{
+alert('Kopiointi ei onnistunut.');
+});
+});
+
+
+vaihda.addEventListener('click', function(){
+teksti.value = '';
+select.value = 'englanti';
+paivita();
+});
+
+
+// Alkuarvo
+paivita();
+})();
+</script>
+</body>
+</html>

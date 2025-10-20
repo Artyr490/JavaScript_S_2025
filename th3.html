@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>Tehtävä 3</h1>
+    <p>Kirjoita ohjelma, joka kertoo, onko antamasi luku parillinen vai pariton</p>
+
+    <label for="numeroInput">Anna luku: </label>
+    <input type="text" id="numeroInput">
+
+    <button onclick="tarkistaNumero()">Tarkista</button>
+    <p id="tulos"></p>
+<link rel="stylesheet" href="th3.css">
+
+    <script>
+        function tarkistaNumero() {
+           
+            var inputElem = document.getElementById("numeroInput");
+            var tulosElem = document.getElementById("tulos");
+
+          
+            var inputValue = inputElem.value;
+
+          
+            var numero = parseFloat(inputValue);
+  }
+            if (isNaN(numero)) {
+                tulosElem.innerHTML = "Помилка: '" + inputValue + "' - це не число.";
+                tulosElem.style.color = "red";
+                return;
+            }
+
+            if (numero % 1 !== 0) {
+                tulosElem.innerHTML = "Число " + numero + " - дробове. Введіть ціле число.";
+                tulosElem.style.color = "orange";
+            if (isNaN(numero)) {
+                tulosElem.innerHTML = "Помилка: '" + inputValue + "' - це не число.";
+                tulosElem.style.color = "red";
+                return; 
+            }
+
+          
+            if (numero % 1 !== 0) {
+                tulosElem.innerHTML = "Число " + numero + " - дробове. Введіть ціле число.";
+                tulosElem.style.color = "orange";
+                return;
+            }
+
+            if (numero % 2 == 0) {
+               
+                tulosElem.innerHTML = "Число " + numero + " - <strong>парне</strong> (parillinen).";
+                tulosElem.style.color = "green";
+            } else {
+               
+                tulosElem.innerHTML = "Число " + numero + " - <strong>непарне</strong> (pariton).";
+                tulosElem.style.color = "blue";
+            }
+        }
+
+    </script>
+
+
+</body>
+</html>
